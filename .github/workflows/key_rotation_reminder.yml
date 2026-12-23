@@ -1,0 +1,39 @@
+name: GEMINI_API_KEY 90-Day Rotation Reminder
+
+on:
+  schedule:
+    # Runs at 04:00 UTC on the 1st of Jan, Apr, Jul, Oct (every ~90 days)
+    - cron: "0 4 1 1,4,7,10 *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open rotation reminder issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const today = new Date().toISOString().slice(0, 10);
+            const title = `Security: Rotate GEMINI_API_KEY (${today})`;
+            const body = [
+              "Scheduled 90-day API key rotation reminder.",
+              "",
+              "### Checklist",
+              "1. Create a new dedicated API key in [Google AI Studio](https://aistudio.google.com/apikey) (or Google Cloud Credentials) restricted to the **Generative Language API**.",
+              "2. Update the repository secret `GEMINI_API_KEY` under **Settings → Secrets and variables → Actions**.",
+              "3. Manually trigger the **Scout Daily Amazon.in Deals** workflow (`workflow_dispatch`) to confirm the new key works.",
+              "4. Delete/revoke the old API key once verified.",
+              "",
+              "*(To fully automate key creation and revocation, connect a Google Cloud project with a Cloud Run Job + Secret Manager that updates this GitHub secret.)*",
+            ].join("\n");
+
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              body,
+            });

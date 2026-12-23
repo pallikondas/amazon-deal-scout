@@ -1,0 +1,8 @@
+{
+  "generated_at": null,
+  "model": "gemini-2.5-flash",
+  "summary": "",
+  "deals": [],
+  "disclaimer": "Add GEMINI_API_KEY in GitHub Actions Secrets and run the Scout Daily Amazon.in Deals workflow to populate this file automatically.",
+  "grounding_sources": []
+}
