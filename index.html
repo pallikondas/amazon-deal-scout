@@ -1208,26 +1208,57 @@
         els.btnClearChat.classList.add('hidden');
       });
 
+      function getTodayIstKey() {
+        // Compute current date in IST (UTC+05:30) as YYYY-MM-DD
+        const istDate = new Date(Date.now() + 5.5 * 60 * 60 * 1000);
+        return istDate.toISOString().slice(0, 10);
+      }
+
+      function renderAutomatedSnapshot(data) {
+        if (!data || !Array.isArray(data.deals) || data.deals.length === 0) return false;
+        hideWelcomeIfNeeded();
+        appendAssistantDeals({
+          summary:
+            data.summary || `Loaded ${data.deals.length} automated Amazon India deals from \`data/deals.json\`.`,
+          deals: data.deals.slice(0, 5),
+          disclaimer:
+            data.disclaimer ||
+            'Prices, discounts, stock, and seller feedback percentages can change quickly on Amazon.in—please verify on the product page before purchasing.',
+          groundingSources: data.grounding_sources || [],
+          isDemo: false,
+          generatedAt: data.generated_at || '',
+        });
+        return true;
+      }
+
       async function tryLoadAutomatedDeals() {
         if (!/^https?:$/i.test(window.location.protocol)) return;
+        const CACHE_KEY = 'amazon_deal_scout_daily_cache';
+        const todayKey = getTodayIstKey();
+
         try {
-          const resp = await fetch('./data/deals.json', { cache: 'no-store' });
+          const cachedRaw = localStorage.getItem(CACHE_KEY);
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (cached && cached.dateKey === todayKey && renderAutomatedSnapshot(cached.data)) {
+              return;
+            }
+          }
+        } catch {
+          // Ignore invalid cache and fall back to network fetch.
+        }
+
+        try {
+          const resp = await fetch('./data/deals.json');
           if (!resp.ok) return;
           const data = await resp.json();
-          if (!data || !Array.isArray(data.deals) || data.deals.length === 0) return;
-
-          hideWelcomeIfNeeded();
-          appendAssistantDeals({
-            summary:
-              data.summary || `Loaded ${data.deals.length} automated Amazon India deals from \`data/deals.json\`.`,
-            deals: data.deals.slice(0, 5),
-            disclaimer:
-              data.disclaimer ||
-              'Prices, discounts, stock, and seller feedback percentages can change quickly on Amazon.in—please verify on the product page before purchasing.',
-            groundingSources: data.grounding_sources || [],
-            isDemo: false,
-            generatedAt: data.generated_at || '',
-          });
+          if (renderAutomatedSnapshot(data)) {
+            try {
+              localStorage.setItem(CACHE_KEY, JSON.stringify({ dateKey: todayKey, data }));
+            } catch {
+              // Ignore storage quota errors.
+            }
+          }
         } catch {
           // Silently remain on the welcome screen if no snapshot is available yet.
         }

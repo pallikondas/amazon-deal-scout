@@ -11,13 +11,15 @@ from __future__ import annotations
 import html
 import json
 import re
+import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
+IST = timezone(timedelta(hours=5, minutes=30))
 OUTPUT_PATH = Path(__file__).resolve().parent.parent / "data" / "deals.json"
 USER_AGENT = "Mozilla/5.0 (compatible; AmazonIndiaDealScout/1.0)"
 
@@ -221,7 +223,31 @@ def collect_top_deals(limit: int = 5) -> dict[str, Any]:
     }
 
 
+def already_updated_today_ist(path: Path) -> bool:
+    """Return True if data/deals.json already has deals generated today (IST)."""
+    if not path.is_file():
+        return False
+    try:
+        existing = json.loads(path.read_text(encoding="utf-8"))
+        deals = existing.get("deals")
+        generated_at = existing.get("generated_at")
+        if not isinstance(deals, list) or len(deals) == 0 or not isinstance(generated_at, str):
+            return False
+        gen_dt = datetime.fromisoformat(generated_at.replace("Z", "+00:00"))
+        return gen_dt.astimezone(IST).date() == datetime.now(IST).date()
+    except (OSError, ValueError, TypeError, json.JSONDecodeError):
+        return False
+
+
 def main() -> int:
+    force = "--force" in sys.argv[1:]
+    if not force and already_updated_today_ist(OUTPUT_PATH):
+        print(
+            f"Skipping fetch: {OUTPUT_PATH} was already updated today (IST). "
+            "Pass --force to refresh manually."
+        )
+        return 0
+
     result = collect_top_deals(limit=5)
     if not result["deals"]:
         raise RuntimeError("No deal items were retrieved from public RSS feeds.")
