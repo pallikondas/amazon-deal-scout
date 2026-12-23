@@ -21,9 +21,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Fetch top 5 deals using GEMINI_API_KEY secret
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Fetch top 5 deals from public RSS feeds (no API key required)
         run: python3 scripts/scout_deals.py
 
       - name: Commit updated data/deals.json

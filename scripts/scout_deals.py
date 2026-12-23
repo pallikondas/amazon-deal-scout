@@ -1,231 +1,233 @@
 #!/usr/bin/env python3
-"""Scout today's top 5 Amazon India deals via Gemini 2.5 Flash + Google Search grounding.
+"""Scout top 5 recent Amazon India deals from public RSS feeds — NO API key required.
 
-Reads GEMINI_API_KEY from the environment (provided by GitHub Actions Secrets in CI
-or a local shell/.env export — never hardcoded or committed to git) and writes
-sanitized deal data (no secrets) to data/deals.json for index.html to load.
+Uses Google News RSS (en-IN locale, zero billing, zero API keys, zero external pip
+dependencies) across Electronics & Gadgets, Home, Kitchen & Appliances, and Fashion
+& Lifestyle, then writes sanitized deal data to data/deals.json for index.html.
 """
 
 from __future__ import annotations
 
+import html
 import json
-import os
 import re
-import sys
-import urllib.error
+import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlparse
 
-MODEL_NAME = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
-API_ENDPOINT = (
-    f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL_NAME}:generateContent"
-)
 OUTPUT_PATH = Path(__file__).resolve().parent.parent / "data" / "deals.json"
-DEFAULT_CATEGORIES = (
-    "Electronics & Gadgets, Home, Kitchen & Appliances, and Fashion & Lifestyle"
+USER_AGENT = "Mozilla/5.0 (compatible; AmazonIndiaDealScout/1.0)"
+
+CATEGORY_FEEDS: list[tuple[str, str]] = [
+    (
+        "Electronics & Gadgets",
+        '"Amazon" (headphones OR earbuds OR laptop OR smartphone OR smartwatch) (discount OR "price drop" OR "₹" OR "Rs") when:7d',
+    ),
+    (
+        "Home, Kitchen & Appliances",
+        '"Amazon" ("air fryer" OR "air conditioner" OR "AC" OR microwave OR kettle OR "washing machine" OR mixer) (deal OR discount OR sale) when:7d',
+    ),
+    (
+        "Fashion & Lifestyle",
+        '"Amazon" (shoes OR sneakers OR backpack OR wristwatch OR jacket OR luggage) (deal OR discount OR sale) when:7d',
+    ),
+]
+
+PRICE_RE = re.compile(r"(?:₹|Rs\.?\s?|INR\s?)([0-9][0-9,]*(?:\.\d{1,2})?)", re.IGNORECASE)
+DISCOUNT_RE = re.compile(r"(\d{1,2}\s*%\s*off|\bup to \d{1,2}%|\b\d{1,2}%\s*discount)", re.IGNORECASE)
+NOISE_RE = re.compile(
+    r"\b(stock|share price|layoffs?|lawsuit|union|warehouse|earnings|ceo|policy|alexa gets|travel deals|flights|prime video|movies?|rent or buy|shows?)\b",
+    re.IGNORECASE,
 )
 
 
-def load_dotenv_if_present() -> None:
-    """Minimal .env loader (no external dependencies) for local development."""
-    env_file = Path(__file__).resolve().parent.parent / ".env"
-    if not env_file.is_file():
-        return
-    for raw_line in env_file.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        key, value = line.split("=", 1)
-        key = key.strip()
-        value = value.strip().strip('"').strip("'")
-        if key and key not in os.environ:
-            os.environ[key] = value
-
-
-def sanitize_url(url: Any) -> str:
-    if not isinstance(url, str):
-        return ""
-    candidate = url.strip()
-    try:
-        parsed = urlparse(candidate)
-        return candidate if parsed.scheme in {"http", "https"} and parsed.netloc else ""
-    except ValueError:
-        return ""
-
-
-def build_system_instruction(today_label: str) -> str:
-    return "\n".join(
-        [
-            f"You are an Amazon India (amazon.in) Deal Scout assistant. Today's date is {today_label}.",
-            "Use Google Search grounding to find real, current deals available on amazon.in.",
-            f"Focus categories: {DEFAULT_CATEGORIES}.",
-            "Strict quality criteria: product rating 4.5 stars or higher, and seller rating above 90% positive",
-            "(only state a seller percentage if found in search results — never fabricate seller percentages, ratings counts, prices, or image URLs).",
-            "Respond ONLY with a fenced JSON block (```json ... ```) matching this schema:",
-            "{",
-            '  "summary": "1-2 sentence overview of today\'s picks.",',
-            '  "deals": [',
-            "    {",
-            '      "title": "Exact product name",',
-            '      "category": "Electronics & Gadgets | Home, Kitchen & Appliances | Fashion & Lifestyle",',
-            '      "price": "₹X,XXX",',
-            '      "original_price": "₹X,XXX or empty string",',
-            '      "discount": "XX% off or empty string",',
-            '      "rating": "4.6",',
-            '      "rating_count": "e.g. 12,450 or null if unavailable",',
-            '      "seller_name": "Seller name or empty string",',
-            '      "seller_rating": "e.g. 94% positive OR null if not verified in search",',
-            '      "short_description": "Concise 2-line highlight of why it is a great deal.",',
-            '      "thumbnail_url": "Direct https image URL if found in search results, otherwise empty string",',
-            '      "buy_url": "Direct https://www.amazon.in/... product link if found in search results, otherwise empty string"',
-            "    }",
-            "  ],",
-            '  "disclaimer": "Brief note about live price/stock/seller verification on Amazon.in."',
-            "}",
-            "Return up to 5 deals. Never invent URLs, fake thumbnails, or fake seller ratings.",
-        ]
+def build_rss_url(query: str) -> str:
+    params = urllib.parse.urlencode(
+        {"q": query, "hl": "en-IN", "gl": "IN", "ceid": "IN:en"}
     )
+    return f"https://news.google.com/rss/search?{params}"
 
 
-def extract_deals_json(raw_text: str) -> dict[str, Any]:
-    candidates: list[str] = []
-    fenced = re.search(r"```(?:json)?\s*([\s\S]*?)```", raw_text, re.IGNORECASE)
-    if fenced:
-        candidates.append(fenced.group(1).strip())
-    candidates.append(raw_text.strip())
-
-    for candidate in candidates:
-        try:
-            parsed = json.loads(candidate)
-            if isinstance(parsed, dict) and isinstance(parsed.get("deals"), list):
-                return parsed
-        except json.JSONDecodeError:
-            start = candidate.find("{")
-            end = candidate.rfind("}")
-            if start != -1 and end > start:
-                try:
-                    parsed = json.loads(candidate[start : end + 1])
-                    if isinstance(parsed, dict) and isinstance(parsed.get("deals"), list):
-                        return parsed
-                except json.JSONDecodeError:
-                    continue
-
-    raise ValueError("Model response did not contain a valid JSON object with a 'deals' array.")
+def clean_text(raw: str) -> str:
+    text = html.unescape(raw or "")
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
 
 
-def normalize_deal(item: dict[str, Any]) -> dict[str, Any]:
-    return {
-        "title": str(item.get("title") or "Amazon India Product").strip(),
-        "category": str(item.get("category") or "Top Deal").strip(),
-        "price": str(item.get("price") or "Check price on Amazon").strip(),
-        "original_price": str(item.get("original_price") or "").strip(),
-        "discount": str(item.get("discount") or "").strip(),
-        "rating": str(item.get("rating") or "4.5+").strip(),
-        "rating_count": item.get("rating_count"),
-        "seller_name": str(item.get("seller_name") or "").strip(),
-        "seller_rating": str(item.get("seller_rating") or "").strip(),
-        "short_description": str(item.get("short_description") or "").strip(),
-        "thumbnail_url": sanitize_url(item.get("thumbnail_url")),
-        "buy_url": sanitize_url(item.get("buy_url")),
-    }
+def strip_source_suffix(title: str, source: str) -> str:
+    cleaned = clean_text(title)
+    src = clean_text(source)
+    if src and cleaned.endswith(f" - {src}"):
+        cleaned = cleaned[: -(len(src) + 3)].strip()
+    return cleaned
 
 
-def extract_grounding_sources(candidate: dict[str, Any]) -> list[dict[str, str]]:
-    chunks = (
-        candidate.get("groundingMetadata", {}).get("groundingChunks", [])
-        if isinstance(candidate, dict)
-        else []
+def extract_price(text: str) -> str:
+    match = PRICE_RE.search(text)
+    if not match:
+        return "Check price on Amazon"
+    raw_val = match.group(1)
+    # Distinguish "gets Rs 26,500 discount" from actual selling price
+    prefix = text[max(0, match.start() - 18) : match.start()].lower()
+    suffix = text[match.end() : match.end() + 18].lower()
+    if "discount" in suffix or "off" in suffix or "save" in prefix:
+        return "Check price on Amazon"
+    return f"₹{raw_val}"
+
+
+def extract_discount(text: str) -> str:
+    match = DISCOUNT_RE.search(text)
+    if match:
+        return clean_text(match.group(1))
+    rs_off = re.search(
+        r"(?:₹|Rs\.?\s?|INR\s?)([0-9][0-9,]*)\s*(?:off|discount|price cut|price drop)",
+        text,
+        re.IGNORECASE,
     )
-    sources: list[dict[str, str]] = []
-    for chunk in chunks[:8]:
-        web = chunk.get("web") if isinstance(chunk, dict) else None
-        if not isinstance(web, dict):
-            continue
-        uri = sanitize_url(web.get("uri"))
-        if not uri:
-            continue
-        sources.append({"title": str(web.get("title") or urlparse(uri).netloc), "uri": uri})
-    return sources
+    if rs_off:
+        return f"₹{rs_off.group(1)} off"
+    return ""
 
 
-def fetch_deals(api_key: str) -> dict[str, Any]:
+def score_item(title: str) -> int:
+    score = 0
+    if PRICE_RE.search(title):
+        score += 3
+    if DISCOUNT_RE.search(title) or re.search(r"\b(price drop|discount|deal|sale|off)\b", title, re.IGNORECASE):
+        score += 2
+    if re.search(r"\bamazon\b", title, re.IGNORECASE):
+        score += 2
+    return score
+
+
+def build_amazon_search_query(title: str) -> str:
+    q = re.sub(
+        r"(?:gets|at|for|from)?\s*(?:₹|Rs\.?\s?|INR\s?)[0-9][0-9,]*(?:\.\d{1,2})?\s*(?:off|discount|price cut|price drop)?",
+        " ",
+        title,
+        flags=re.IGNORECASE,
+    )
+    q = re.sub(
+        r"\b(amazon|india|deal|deals|sale|discount|price drop|alert|details here|live now|best|goes on|gets)\b",
+        " ",
+        q,
+        flags=re.IGNORECASE,
+    )
+    q = re.sub(r"[:|–—\-]+", " ", q)
+    q = re.sub(r"\s+", " ", q).strip()
+    return " ".join(q.split()[:6]) or title[:60]
+
+
+def fetch_feed(category: str, query: str) -> list[dict[str, Any]]:
+    url = build_rss_url(query)
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        xml_data = resp.read()
+
+    root = ET.fromstring(xml_data)
+    items: list[dict[str, Any]] = []
+    for node in root.findall(".//item"):
+        source = node.findtext("source", "") or ""
+        raw_title = node.findtext("title", "") or ""
+        title = strip_source_suffix(raw_title, source)
+        if not title or NOISE_RE.search(title) or re.search(r"\$\s?\d", title):
+            continue
+        link = (node.findtext("link", "") or "").strip()
+        pub_date = (node.findtext("pubDate", "") or "").strip()
+        search_q = build_amazon_search_query(title)
+        buy_url = f"https://www.amazon.in/s?k={urllib.parse.quote_plus(search_q)}"
+
+        items.append(
+            {
+                "_score": score_item(title),
+                "title": title,
+                "category": category,
+                "price": extract_price(title),
+                "original_price": "",
+                "discount": extract_discount(title),
+                "rating": "Verify",
+                "rating_count": "Verify on Amazon",
+                "seller_name": clean_text(source) or "News Feed",
+                "seller_rating": "",
+                "short_description": f"Spotted via {clean_text(source) or 'Google News India'}"
+                + (f" ({pub_date[:16]})" if pub_date else "")
+                + ". Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
+                "thumbnail_url": "",
+                "buy_url": buy_url,
+                "_source_title": clean_text(source) or "Google News",
+                "_source_url": link if link.startswith(("http://", "https://")) else "",
+            }
+        )
+    items.sort(key=lambda x: x["_score"], reverse=True)
+    return items
+
+
+def collect_top_deals(limit: int = 5) -> dict[str, Any]:
     now_utc = datetime.now(timezone.utc)
     today_label = now_utc.strftime("%d %B %Y")
-    prompt = (
-        f"Scout the top 5 Amazon India deals for today ({today_label}) across "
-        f"{DEFAULT_CATEGORIES}. Only include products rated 4.5 stars or above with "
-        "seller rating above 90% when verified. Provide thumbnails, ratings count, "
-        "seller rating, short description, and buy links."
-    )
 
-    payload = {
-        "system_instruction": {"parts": [{"text": build_system_instruction(today_label)}]},
-        "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-        "tools": [{"google_search": {}}],
-        "generationConfig": {"temperature": 0.4},
-    }
+    buckets: list[list[dict[str, Any]]] = []
+    for category, query in CATEGORY_FEEDS:
+        try:
+            buckets.append(fetch_feed(category, query))
+        except Exception as exc:
+            print(f"Warning: failed to fetch feed for {category}: {exc}")
+            buckets.append([])
 
-    url = f"{API_ENDPOINT}?key={api_key}"
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json"},
-        method="POST",
-    )
-
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")
-        raise RuntimeError(f"Gemini API HTTP {exc.code}: {body}") from exc
-
-    candidates = data.get("candidates") or []
-    if not candidates:
-        raise RuntimeError("Gemini API returned no candidates.")
-
-    candidate = candidates[0]
-    parts = candidate.get("content", {}).get("parts", [])
-    raw_text = "\n".join(str(p.get("text", "")) for p in parts if isinstance(p, dict)).strip()
-    if not raw_text:
-        raise RuntimeError("Gemini API returned an empty text response.")
-
-    parsed = extract_deals_json(raw_text)
-    deals = [normalize_deal(d) for d in parsed.get("deals", [])[:5] if isinstance(d, dict)]
-    if not deals:
-        raise RuntimeError("Parsed response contained zero deals.")
+    # Round-robin across categories for balanced variety, deduplicating by normalized title
+    selected: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    sources: list[dict[str, str]] = []
+    idx = 0
+    while len(selected) < limit:
+        added_any = False
+        for bucket in buckets:
+            if idx < len(bucket) and len(selected) < limit:
+                item = bucket[idx]
+                key = re.sub(r"[^a-z0-9]", "", item["title"].lower())[:50]
+                if key not in seen:
+                    seen.add(key)
+                    if item["_source_url"]:
+                        sources.append(
+                            {
+                                "title": f"{item['_source_title']} — {item['category']}",
+                                "uri": item["_source_url"],
+                            }
+                        )
+                    cleaned = {k: v for k, v in item.items() if not k.startswith("_")}
+                    selected.append(cleaned)
+                added_any = True
+        if not added_any:
+            break
+        idx += 1
 
     return {
         "generated_at": now_utc.isoformat(),
-        "model": MODEL_NAME,
-        "summary": str(parsed.get("summary") or f"Top {len(deals)} Amazon India deals for {today_label}.").strip(),
-        "deals": deals,
-        "disclaimer": str(
-            parsed.get("disclaimer")
-            or "Prices, discounts, stock, and seller feedback percentages can change quickly on Amazon.in—please verify on the product page before purchasing."
-        ).strip(),
-        "grounding_sources": extract_grounding_sources(candidate),
+        "model": "public-rss (no API key)",
+        "summary": (
+            f"Top {len(selected)} recent Amazon India deal highlights for {today_label}, "
+            "sourced automatically from public Indian deal news RSS feeds with **zero API key or billing required**."
+        ),
+        "deals": selected,
+        "disclaimer": (
+            "Sourced from public RSS feeds (no Google Developer API). Live Amazon.in prices, "
+            "4.5★+ ratings, thumbnails, and 90%+ seller feedback are not exposed in RSS—verify on Amazon.in before buying."
+        ),
+        "grounding_sources": sources[:6],
     }
 
 
 def main() -> int:
-    load_dotenv_if_present()
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        print(
-            "ERROR: GEMINI_API_KEY is not set. Set it in GitHub Actions Secrets "
-            "or in a local .env file (never commit it to git).",
-            file=sys.stderr,
-        )
-        return 1
-
-    result = fetch_deals(api_key)
+    result = collect_top_deals(limit=5)
+    if not result["deals"]:
+        raise RuntimeError("No deal items were retrieved from public RSS feeds.")
     OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_PATH.write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Wrote {len(result['deals'])} deals to {OUTPUT_PATH}")
+    print(f"Wrote {len(result['deals'])} deals to {OUTPUT_PATH} (no API key used)")
     return 0
 
 

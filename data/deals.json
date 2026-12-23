@@ -1,8 +1,100 @@
 {
-  "generated_at": null,
-  "model": "gemini-3.5-flash-lite",
-  "summary": "",
-  "deals": [],
-  "disclaimer": "Add GEMINI_API_KEY in GitHub Actions Secrets and run the Scout Daily Amazon.in Deals workflow to populate this file automatically.",
-  "grounding_sources": []
+  "generated_at": "2026-12-23T09:05:48.449648+00:00",
+  "model": "public-rss (no API key)",
+  "summary": "Top 5 recent Amazon India deal highlights for 23 December 2026, sourced automatically from public Indian deal news RSS feeds with **zero API key or billing required**.",
+  "deals": [
+    {
+      "title": "OnePlus Community Sale 2026: Nine Smartphones Get Discounts on Amazon, Prices Start at ₹14,499",
+      "category": "Electronics & Gadgets",
+      "price": "₹14,499",
+      "original_price": "",
+      "discount": "",
+      "rating": "Verify",
+      "rating_count": "Verify on Amazon",
+      "seller_name": "theopenpress.in",
+      "seller_rating": "",
+      "short_description": "Spotted via theopenpress.in (Fri, 18 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
+      "thumbnail_url": "",
+      "buy_url": "https://www.amazon.in/s?k=OnePlus+Community+2026+Nine+Smartphones+Get"
+    },
+    {
+      "title": "Amazon extends 'Super Saturday' sale for last-minute gift shopping",
+      "category": "Home, Kitchen & Appliances",
+      "price": "Check price on Amazon",
+      "original_price": "",
+      "discount": "",
+      "rating": "Verify",
+      "rating_count": "Verify on Amazon",
+      "seller_name": "Gulf Coast News and Weather",
+      "seller_rating": "",
+      "short_description": "Spotted via Gulf Coast News and Weather (Sun, 20 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
+      "thumbnail_url": "",
+      "buy_url": "https://www.amazon.in/s?k=extends+%27Super+Saturday%27+for+last+minute"
+    },
+    {
+      "title": "Early Amazon Super Saturday Deals Just Dropped: Shop Our Favorite Brands for Up to 80% Off ASAP",
+      "category": "Fashion & Lifestyle",
+      "price": "Check price on Amazon",
+      "original_price": "",
+      "discount": "Up to 80%",
+      "rating": "Verify",
+      "rating_count": "Verify on Amazon",
+      "seller_name": "EatingWell",
+      "seller_rating": "",
+      "short_description": "Spotted via EatingWell (Thu, 17 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
+      "thumbnail_url": "",
+      "buy_url": "https://www.amazon.in/s?k=Early+Super+Saturday+Just+Dropped+Shop"
+    },
+    {
+      "title": "Samsung Galaxy S26 Plus gets Rs 26,500 discount: Details here",
+      "category": "Electronics & Gadgets",
+      "price": "Check price on Amazon",
+      "original_price": "",
+      "discount": "₹26,500 off",
+      "rating": "Verify",
+      "rating_count": "Verify on Amazon",
+      "seller_name": "India Today",
+      "seller_rating": "",
+      "short_description": "Spotted via India Today (Sat, 19 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
+      "thumbnail_url": "",
+      "buy_url": "https://www.amazon.in/s?k=Samsung+Galaxy+S26+Plus"
+    },
+    {
+      "title": "Lodge, KitchenAid, and More Are Up to 75% Off at Amazon’s Super Saturday Sale—and They’ll Arrive by Christmas",
+      "category": "Home, Kitchen & Appliances",
+      "price": "Check price on Amazon",
+      "original_price": "",
+      "discount": "Up to 75%",
+      "rating": "Verify",
+      "rating_count": "Verify on Amazon",
+      "seller_name": "Allrecipes",
+      "seller_rating": "",
+      "short_description": "Spotted via Allrecipes (Sat, 19 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
+      "thumbnail_url": "",
+      "buy_url": "https://www.amazon.in/s?k=Lodge%2C+KitchenAid%2C+and+More+Are+Up"
+    }
+  ],
+  "disclaimer": "Sourced from public RSS feeds (no Google Developer API). Live Amazon.in prices, 4.5★+ ratings, thumbnails, and 90%+ seller feedback are not exposed in RSS—verify on Amazon.in before buying.",
+  "grounding_sources": [
+    {
+      "title": "theopenpress.in — Electronics & Gadgets",
+      "uri": "https://news.google.com/rss/articles/CBMijwFBVV95cUxObVMtRUdqQmNod2N6NUsxekxZci1TbklfQ3BSWGZGYXB4OUczdDc4dE00SkNXS20wdHRkSXJFSV9CZzhyRFVmX2hDRlltTGp0NEs3Z2dUdkJhSWtVaG51bE9HcnUyci1BZmF2cFNzLWVKRHNQckdLN3dKRjBJS0x2amZOenVZY0tuNm9oQXFNSQ?oc=5"
+    },
+    {
+      "title": "Gulf Coast News and Weather — Home, Kitchen & Appliances",
+      "uri": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNVmdYSm1QbzNDWXRmb1BBOVRYMVFXMGlnTmh5SzlZWEhoV3NKYUk4a1EtLUc5dEJJYjU5Q3ItMGdMdDZsMzdVVnNsazRpZ2ZZWS0ycHRtMTJ6RXBSSW40bEVHYjJIYUVWWVBfRVV1cnJBbXdON2Q1ZG54ckV2NUFwWUlBZUhLRnBVR05v?oc=5"
+    },
+    {
+      "title": "EatingWell — Fashion & Lifestyle",
+      "uri": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9FMTkxeHZaTHkwdFJvTkRoRURZaDhKU3VvbFgxSklLWlY5djdKaS1iZTAxbGtETnJuSmRVR0Yya3hBM3NrNDlvNnZqZ1JVYkxEZmFkZXpRem5zOFpuSTZSWnJUME1OSE45UUNlYmloSGNJV25fdlNzbGxSN25FUkE?oc=5"
+    },
+    {
+      "title": "India Today — Electronics & Gadgets",
+      "uri": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQRUtteHh6TVRLV2t1SEs5Z2JKUTBVLXF5WDl0YUpaWDNnSVBqamJia3l1WWJ5aGluT1RWYzFIQzZSRjZxaWJGN01PME1uMC1KRDFyMlJjUWwyR29fQVdGeUc4YXRiYlloYjBuSjJsaHdDbjhodnpqU3poZWcwQWhZMVlocFY3UFR6OFdxWGZ3b3MyNkV5ZlJkT3k5d2VTS1VteG0xeUluX0lNdTlMdTdtRHZGTmlMV0FEcnlVLVQ3RkQwVGotVUFr0gHHAUFVX3lxTFBFS214eHpNVEtXa3VISzlnYkpRMFUtcXlYOXRhSlpYM2dJUGpqYmJreXVZYnloaW5PVFZjMUhDNlJGNnFpYkY3TU8wTW4wLUpEMXIyUmNRbDJHb19BV0Z5RzhhdGJiWWhiMG5KMmxod0NuOGh2empTemhlZzBBaFkxWWhwVjdQVHo4V3FYZndvczI2RXlmUmRPeTl3ZVNLVW14bTF5SW5fSU11OUx1N21EdkZOaUxXQURyeVUtVDdGRDBUai1VQWs?oc=5"
+    },
+    {
+      "title": "Allrecipes — Home, Kitchen & Appliances",
+      "uri": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOXzlaLUg4amw5VFlZVHJaSEhPbWJsd0NGUHFubUltdXRnczJsNFpsRmZYNGZOZ0cwY3BsWkZES0kxUDl1UkNEdUZMZXFWNnNXOEt0a0ZUUUtseGNmTTNaZ3M4aGNOUmZNSklEckNLVHp6ZVlpZFVqM243REE0VDcwejV3?oc=5"
+    }
+  ]
 }
