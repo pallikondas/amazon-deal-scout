@@ -658,8 +658,9 @@
 
         // Buy link with safe Amazon.in search fallback
         const directUrl = sanitizeUrl(deal.buy_url);
-        const isAmazonDirect = directUrl && /amazon\.in/i.test(directUrl);
-        const finalUrl = isAmazonDirect
+        const isAmazonUrl = directUrl && /amazon\.in/i.test(directUrl);
+        const isAmazonDirect = isAmazonUrl && !/amazon\.in\/s[/?]/i.test(directUrl);
+        const finalUrl = isAmazonUrl
           ? directUrl
           : `https://www.amazon.in/s?k=${encodeURIComponent(deal.title || 'deals')}`;
         const ctaLabel = isAmazonDirect ? 'Buy on Amazon.in' : 'Search on Amazon.in';
