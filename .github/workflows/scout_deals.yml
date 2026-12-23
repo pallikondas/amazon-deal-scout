@@ -24,6 +24,9 @@ jobs:
       - name: Fetch top 5 deals from public RSS feeds (no API key required)
         run: python3 scripts/scout_deals.py
 
+      - name: Verify unit tests pass
+        run: python3 -m unittest discover -s tests -v
+
       - name: Commit updated data/deals.json
         run: |
           if git diff --quiet data/deals.json && [ -n "$(git ls-files data/deals.json)" ]; then

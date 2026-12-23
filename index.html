@@ -549,15 +549,56 @@
 
       // ---------- Category Filter UI ----------
 
+      function matchesCategory(dealCategory, selectedCategory) {
+        if (!selectedCategory || selectedCategory === 'All') return true;
+        const dc = String(dealCategory || '').trim().toLowerCase();
+        const sc = String(selectedCategory || '').trim().toLowerCase();
+        if (dc === sc) return true;
+        if (sc.includes('electronic') && (dc.includes('electronic') || dc.includes('gadget') || dc.includes('tech'))) return true;
+        if (sc.includes('home') && (dc.includes('home') || dc.includes('kitchen') || dc.includes('appliance'))) return true;
+        if (sc.includes('fashion') && (dc.includes('fashion') || dc.includes('lifestyle'))) return true;
+        return false;
+      }
+
+      function applyCategoryFilter() {
+        const selected = state.selectedCategory;
+        document.querySelectorAll('.deals-list').forEach((listEl) => {
+          const cards = listEl.querySelectorAll('article[data-deal-category]');
+          let visibleCount = 0;
+          cards.forEach((card) => {
+            const match = matchesCategory(card.dataset.dealCategory, selected);
+            card.classList.toggle('hidden', !match);
+            if (match) visibleCount += 1;
+          });
+
+          let emptyMsg = listEl.querySelector('.category-empty-state');
+          if (cards.length > 0 && visibleCount === 0) {
+            if (!emptyMsg) {
+              emptyMsg = document.createElement('div');
+              emptyMsg.className =
+                'category-empty-state p-4 rounded-xl bg-surface border border-borderline text-xs sm:text-sm text-muted text-center';
+              listEl.appendChild(emptyMsg);
+            }
+            emptyMsg.textContent = `No deals found for "${selected}" in this snapshot. Switch to "All 3 Categories" to view all picks.`;
+            emptyMsg.classList.remove('hidden');
+          } else if (emptyMsg) {
+            emptyMsg.classList.add('hidden');
+          }
+        });
+      }
+
       els.categoryPills.forEach((pill) => {
+        pill.setAttribute('aria-pressed', String(pill.dataset.category === state.selectedCategory));
         pill.addEventListener('click', () => {
           state.selectedCategory = pill.dataset.category;
           els.categoryPills.forEach((p) => {
             const active = p === pill;
+            p.setAttribute('aria-pressed', String(active));
             p.className = active
               ? 'category-pill px-3 py-1 rounded-full text-xs font-medium transition-all bg-ink text-white shadow-sm'
               : 'category-pill px-3 py-1 rounded-full text-xs font-medium transition-all bg-surface border border-borderline text-muted hover:text-ink hover:border-ink/30';
           });
+          applyCategoryFilter();
         });
       });
 
@@ -689,7 +730,7 @@
             </div>`;
 
         return `
-          <article class="group bg-surface border border-borderline rounded-2xl overflow-hidden flex flex-col sm:flex-row hover:border-ink/25 hover:shadow-md transition-all duration-200">
+          <article data-deal-category="${category}" class="group bg-surface border border-borderline rounded-2xl overflow-hidden flex flex-col sm:flex-row hover:border-ink/25 hover:shadow-md transition-all duration-200">
             <!-- Thumbnail Column -->
             <div class="relative w-full sm:w-44 h-44 sm:h-auto shrink-0 border-b sm:border-b-0 sm:border-r border-borderline/70 overflow-hidden bg-white">
               ${mediaHtml}
@@ -822,7 +863,7 @@
           <div class="flex-1 min-w-0 space-y-3">
             ${bannerHtml}
             ${summary ? `<p class="text-sm text-ink leading-relaxed bg-surface border border-borderline rounded-2xl rounded-tl-sm px-4 py-3 shadow-sm">${renderSimpleMarkdown(summary)}</p>` : ''}
-            <div class="space-y-3">
+            <div class="space-y-3 deals-list">
               ${cardsHtml}
             </div>
             ${disclaimerHtml}
@@ -836,6 +877,7 @@
         }
 
         els.chatMessages.appendChild(wrap);
+        applyCategoryFilter();
         scrollToBottom();
       }
 
