@@ -1,35 +1,35 @@
 {
-  "generated_at": "2026-12-27T10:36:01.908389+00:00",
+  "generated_at": "2026-12-29T11:27:01.430228+00:00",
   "model": "public-rss (no API key)",
-  "summary": "Top 5 recent Amazon India deal highlights for 27 December 2026, sourced automatically from public Indian deal news RSS feeds with **zero API key or billing required**.",
+  "summary": "Top 5 recent Amazon India deal highlights for 29 December 2026, sourced automatically from public Indian deal news RSS feeds with **zero API key or billing required**.",
   "deals": [
     {
-      "title": "LAVA BOLD N4 5G GOES ON SALE ON AMAZON AT ₹12,499",
+      "title": "'Monster' iQoo 7 arrives in India; smartphone priced at just over ₹30000 on Amazon",
       "category": "Electronics & Gadgets",
-      "price": "₹12,499",
+      "price": "₹30000",
       "original_price": "",
       "discount": "",
       "rating": "Verify",
       "rating_count": "Verify on Amazon",
-      "seller_name": "Chennai Patrika",
+      "seller_name": "HT Tech",
       "seller_rating": "",
-      "short_description": "Spotted via Chennai Patrika (Sun, 20 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
+      "short_description": "Spotted via HT Tech (Sun, 27 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
       "thumbnail_url": "",
-      "buy_url": "https://www.amazon.in/s?k=LAVA+BOLD+N4+5G+ON"
+      "buy_url": "https://www.amazon.in/s?k=%27Monster%27+iQoo+7+arrives+in+%3B"
     },
     {
-      "title": "Last Year's AC At A Discount Or This Year's At Full Price? 5-Star Models Under Rs 45,000 Compared",
+      "title": "Amazon after-Christmas sale 2026: 41+ best deals from Apple, LEGO, Skechers and more",
       "category": "Home, Kitchen & Appliances",
-      "price": "₹45,000",
+      "price": "Check price on Amazon",
       "original_price": "",
       "discount": "",
       "rating": "Verify",
       "rating_count": "Verify on Amazon",
-      "seller_name": "News18",
+      "seller_name": "Tom's Guide",
       "seller_rating": "",
-      "short_description": "Spotted via News18 (Sat, 26 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
+      "short_description": "Spotted via Tom's Guide (Mon, 28 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
       "thumbnail_url": "",
-      "buy_url": "https://www.amazon.in/s?k=Last+Year%27s+AC+At+A+Or"
+      "buy_url": "https://www.amazon.in/s?k=after+Christmas+2026+41%2B+from+Apple%2C"
     },
     {
       "title": "I Spotted My Favorite Brooks Sneakers on Rare Sale at Amazon—Score a Pair for 13% Off",
@@ -46,55 +46,55 @@
       "buy_url": "https://www.amazon.in/s?k=I+Spotted+My+Favorite+Brooks+Sneakers"
     },
     {
-      "title": "Amazon Smartwatch Weekend Deals: Get Bluetooth Calling Watches Starting at Rs. 899",
+      "title": "Samsung Galaxy S25 available with flat Rs 28,500 discount offer: 5 reasons to buy, 1 to skip",
       "category": "Electronics & Gadgets",
-      "price": "₹899",
+      "price": "Check price on Amazon",
       "original_price": "",
-      "discount": "",
+      "discount": "₹28,500 off",
       "rating": "Verify",
       "rating_count": "Verify on Amazon",
-      "seller_name": "Dailyhunt",
+      "seller_name": "India Today",
       "seller_rating": "",
-      "short_description": "Spotted via Dailyhunt (Tue, 22 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
+      "short_description": "Spotted via India Today (Mon, 28 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
       "thumbnail_url": "",
-      "buy_url": "https://www.amazon.in/s?k=Smartwatch+Weekend+Get+Bluetooth+Calling+Watches"
+      "buy_url": "https://www.amazon.in/s?k=Samsung+Galaxy+S25+available+with+fl"
     },
     {
-      "title": "Amazon extends 'Super Saturday' sale for last-minute gift shopping",
+      "title": "Amazon’s Best After-Christmas Deals Are Up to 70% Off: Shop Brooks Running Shoes, Breville Air Fryers and More",
       "category": "Home, Kitchen & Appliances",
       "price": "Check price on Amazon",
       "original_price": "",
-      "discount": "",
+      "discount": "Up to 70%",
       "rating": "Verify",
       "rating_count": "Verify on Amazon",
-      "seller_name": "Gulf Coast News and Weather",
+      "seller_name": "EatingWell",
       "seller_rating": "",
-      "short_description": "Spotted via Gulf Coast News and Weather (Sun, 20 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
+      "short_description": "Spotted via EatingWell (Sat, 26 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
       "thumbnail_url": "",
-      "buy_url": "https://www.amazon.in/s?k=extends+%27Super+Saturday%27+for+last+minute"
+      "buy_url": "https://www.amazon.in/s?k=%E2%80%99s+After+Christmas+Are+Up+to"
     }
   ],
   "disclaimer": "Sourced from public RSS feeds (no Google Developer API). Live Amazon.in prices, 4.5★+ ratings, thumbnails, and 90%+ seller feedback are not exposed in RSS—verify on Amazon.in before buying.",
   "grounding_sources": [
     {
-      "title": "Chennai Patrika — Electronics & Gadgets",
-      "uri": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPMHFIczg1YmNOMVVPa3hRZjJPUURYSmhFMmFFYU0tc1ZzalJkaHBReHZSX2dKVDU3NUd5T1c1aWZUMGNqSUJOVnZzV011MzMwNXA4bGJjcFAwUmdkUUhXelozeXU3aGpuUm1IOEV4TWZCZUpmU1dHTEtITUo0c3pCM2U1M3BRZw?oc=5"
+      "title": "HT Tech — Electronics & Gadgets",
+      "uri": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNYlR2N3oydmRvMXBQRGxUYk5vQUhlT01LcWhFUFExUUdzVDBIU05QM0FoOFdoeF9zOUVybFBtZGhIek9LTnJCSktUMHVnZTNtd1dINzN1WnN6NTNjalJNcmVwNi15bndSY19IeUpHZFJOV1ZKOFJKTzE5OFJNekItWDlJV2lxNUdMelNQb1hzMHh3LXdZUXBXNVhuRU5VaHhGLXp6T1FWMWh3Ry0tWTFneEJtcWlrd1QyN0FHa0FpVWVUcFhQV3diUDFQT2NRWDBYd2RkOA?oc=5"
     },
     {
-      "title": "News18 — Home, Kitchen & Appliances",
-      "uri": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQcE5HMkZPdFZNWlY3QUJQeUt0VWNzSF9OLWFiSlczMWVwYXp4dWtIRXpSNmRzUGVyb29uQTRneVdld19Lbkt4V0o0NDQ3Q1hCSVVkZmczbVRJRTNjaTZpT1JZTEJmcDc0NS1fYy1VQUd1R1hVVmJsMUlncmtRRlo2SjNQTS01NzJUVnhSck8wTXk5VllHTjNhQ0hodGFsd3l2alB3YUkzMS1HaDZPdThrUkQ4RlNNR0kxY3JRaWdQZm91Y0lkX0dHOHpYazV0SjFmSl9yUlpFMTHSAd4BQVVfeXFMTm5fcFZobjg2cDUxd3E3UkUwSXdUbjNrZGNJNmRfUUNqdWlUT2FzbVQ0WTRwLTFLNTFpZGNGU3F2T1JsZDBIWGZ3X1l2eWFrOFZ2NkFzclBJTmhHREVra2p0Q1ktUFptVGo2M19EekVGLXUyeHlXRlkzaGZlemFsQjVueTJ5aUx2WkdHMFVsZTk4eG1WR2EtcWVNMUVVaHpxVkt0VHRuZ21DYm5WOTBjTE1VRVBDMEZ0c1g2SUlFMzBJTkVNaEJtb3ItODhVOEpHM3hIVkstWXhkbFRsSzJR?oc=5"
+      "title": "Tom's Guide — Home, Kitchen & Appliances",
+      "uri": "https://news.google.com/rss/articles/CBMifEFVX3lxTE94WDVQSzMyQnlzX1ZOSFZZWGRwVDNIdmJFWWtKNjlLM3ZpbTh1V19hSDUyMHI3NHY3S0ltYnR0dTZhWnFaSmRPZ3p5czhmclhCV3VkU0hoT21mWlBmUXRLZEh6M2lhNjBRNzhtWHNNLXZSVDlqdko3VE1yODc?oc=5"
     },
     {
       "title": "Real Simple — Fashion & Lifestyle",
       "uri": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNaFhnLUdMUGprbXJ6U0hBUG5XRDBvbzFnNVlORWlkVG1YZkhKdno5bmNHcE9EM3M0aVc3U1h4RER0RHpVazZBUjJSY0F3RXVCUVJWTktCMzVPbnlaa0FKZGxXZWxJRnJvenVMUW81TlhfRmVkMnJON0ZkNEhJVF9MSWFWNDZrUGF5ZW5NalFUb0Q?oc=5"
     },
     {
-      "title": "Dailyhunt — Electronics & Gadgets",
-      "uri": "https://news.google.com/rss/articles/CBMioANBVV95cUxNNEkwLVk2N1BWMU1hYjd5X2JJWk02MmZkN1dkWmw0VUdTY2VhQWR0Yk9SdVFMcnhRVkMzSGxaeV9mR1ZERmtOUHgwclEtblY1TkUtWG5DblhoMUpxcE8yR2RGcUhSMzlTTkVGNHRfSVJqZjlXVFpKRUFUMF92RFNILTZXU0ZmNXpXUklndlp1OE54ZFBTVU95Z2ZjSmZVcEFmM1RXYzIyQklxTEdyVm1NS0o5UlFQR0FESFo3aWZLQ2t0eXprNHZsMWJ3X0tESFZWUGxPNTRwWFlKOVVuVVZsSms4bDhBbG9uNElCckQ2OHBidW5hTThodEZtZEk4bi1aeHdzaGVZME13aUN1U1NNaGFnWndUSXpiMUg3QklNOU0zdm81eHBEYXFLQnktN2dTUWJDX0ZhamVpSjB6QVVKbDhlcE0ydGNMbFhFYk0xUWFmYVRFbDRHQlA2aGQ4N3NPaWpqU2JCbXNOQm5Zc2cyWi1MdU5JNnJsU2hhelBucERNbjFqTkVwbjdnbk5KTGkxQ1Y0cmd2NmJDMEFsUnhBTQ?oc=5"
+      "title": "India Today — Electronics & Gadgets",
+      "uri": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOb0JfcGxkVEFocldhMV80TnVRWmt5Njl1QVZMY3FXMHNQNW1qUGlqUHN2cEQ4NHJ2UDdpRUhqQW45VTZtbVVGX2NvRm5FWlVwVVBGN3ZuQ1pUb3ZoR2hJWUNnRy1uSXlWU2JNWjQ4WkdKcGJfZktVd0ZfNnBJVTlkWEtoNy1KQnIzYXR4dEFVQkNvLS11YWRrd0JPWXp5WUlNVzJvbjZQallQc25KMG9qNTE1VXl0SE1lNG9JNHlhbjFzR0FyNUFsTTlrcFF2SXc1M3fSAdcBQVVfeXFMUGlPTFJGejJtT29nTmJ1dHZFYTJzNVhTYkgyMjZUUDRNak5vWWJ5XzM5Z1A5aE1yTXd5SzFhMVNpZElOVlVvckg5WUp3ZEJuTVZLWW04bEEtQ21hbHlTYnlaSXN3RFM3RnZkaVROU0RLZUpIeWJKU1Y0M3FHaEVhckd3TFhCRS1wNGZ3VUpRYmlSX1pCQ0phNGdTUE9XRm9ETTdCLWI3d2NTR3EzWV9nZjgtQkEzdm1NTy1RbERXRFlsMUlreUtiRDhvOXhHbUtCQVVLZ1Z2S2c?oc=5"
     },
     {
-      "title": "Gulf Coast News and Weather — Home, Kitchen & Appliances",
-      "uri": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNVmdYSm1QbzNDWXRmb1BBOVRYMVFXMGlnTmh5SzlZWEhoV3NKYUk4a1EtLUc5dEJJYjU5Q3ItMGdMdDZsMzdVVnNsazRpZ2ZZWS0ycHRtMTJ6RXBSSW40bEVHYjJIYUVWWVBfRVV1cnJBbXdON2Q1ZG54ckV2NUFwWUlBZUhLRnBVR05v?oc=5"
+      "title": "EatingWell — Home, Kitchen & Appliances",
+      "uri": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8td0w4NXNKSDBBSVJhWTR2cXYwTkpjOU1UNkRFT3VpakpJcldDN20wZkhBUy1sczhZV2ZlU3ROOHM5eFFVaENONEh1RmRxQnpsOHlMWDZVTk40WlpESHljVGZHdmJ2R2ZqZHdPTVVIX3pQSWZwYjRVNXNYQU9Ga1U?oc=5"
     }
   ]
 }
