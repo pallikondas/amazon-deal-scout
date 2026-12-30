@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-29T11:27:01.430228+00:00",
+  "generated_at": "2026-12-30T11:02:00.308502+00:00",
   "model": "public-rss (no API key)",
-  "summary": "Top 5 recent Amazon India deal highlights for 29 December 2026, sourced automatically from public Indian deal news RSS feeds with **zero API key or billing required**.",
+  "summary": "Top 5 recent Amazon India deal highlights for 30 December 2026, sourced automatically from public Indian deal news RSS feeds with **zero API key or billing required**.",
   "deals": [
     {
       "title": "'Monster' iQoo 7 arrives in India; smartphone priced at just over ₹30000 on Amazon",
@@ -16,20 +16,6 @@
       "short_description": "Spotted via HT Tech (Sun, 27 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
       "thumbnail_url": "",
       "buy_url": "https://www.amazon.in/s?k=%27Monster%27+iQoo+7+arrives+in+%3B"
-    },
-    {
-      "title": "Amazon after-Christmas sale 2026: 41+ best deals from Apple, LEGO, Skechers and more",
-      "category": "Home, Kitchen & Appliances",
-      "price": "Check price on Amazon",
-      "original_price": "",
-      "discount": "",
-      "rating": "Verify",
-      "rating_count": "Verify on Amazon",
-      "seller_name": "Tom's Guide",
-      "seller_rating": "",
-      "short_description": "Spotted via Tom's Guide (Mon, 28 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
-      "thumbnail_url": "",
-      "buy_url": "https://www.amazon.in/s?k=after+Christmas+2026+41%2B+from+Apple%2C"
     },
     {
       "title": "I Spotted My Favorite Brooks Sneakers on Rare Sale at Amazon—Score a Pair for 13% Off",
@@ -60,18 +46,32 @@
       "buy_url": "https://www.amazon.in/s?k=Samsung+Galaxy+S25+available+with+fl"
     },
     {
-      "title": "Amazon’s Best After-Christmas Deals Are Up to 70% Off: Shop Brooks Running Shoes, Breville Air Fryers and More",
-      "category": "Home, Kitchen & Appliances",
+      "title": "Amazon after-Christmas sale 2026: 41+ best deals from Apple, LEGO, Skechers and more",
+      "category": "Fashion & Lifestyle",
       "price": "Check price on Amazon",
       "original_price": "",
-      "discount": "Up to 70%",
+      "discount": "",
       "rating": "Verify",
       "rating_count": "Verify on Amazon",
-      "seller_name": "EatingWell",
+      "seller_name": "Tom's Guide",
       "seller_rating": "",
-      "short_description": "Spotted via EatingWell (Sat, 26 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
+      "short_description": "Spotted via Tom's Guide (Mon, 28 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
       "thumbnail_url": "",
-      "buy_url": "https://www.amazon.in/s?k=%E2%80%99s+After+Christmas+Are+Up+to"
+      "buy_url": "https://www.amazon.in/s?k=after+Christmas+2026+41%2B+from+Apple%2C"
+    },
+    {
+      "title": "Best earbud deal: Save 34% on a pair of Bose QuietComfort Earbuds at Amazon",
+      "category": "Electronics & Gadgets",
+      "price": "Check price on Amazon",
+      "original_price": "",
+      "discount": "",
+      "rating": "Verify",
+      "rating_count": "Verify on Amazon",
+      "seller_name": "Mashable",
+      "seller_rating": "",
+      "short_description": "Spotted via Mashable (Wed, 23 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
+      "thumbnail_url": "",
+      "buy_url": "https://www.amazon.in/s?k=earbud+Save+34%25+on+a+pair"
     }
   ],
   "disclaimer": "Sourced from public RSS feeds (no Google Developer API). Live Amazon.in prices, 4.5★+ ratings, thumbnails, and 90%+ seller feedback are not exposed in RSS—verify on Amazon.in before buying.",
@@ -79,10 +79,6 @@
     {
       "title": "HT Tech — Electronics & Gadgets",
       "uri": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNYlR2N3oydmRvMXBQRGxUYk5vQUhlT01LcWhFUFExUUdzVDBIU05QM0FoOFdoeF9zOUVybFBtZGhIek9LTnJCSktUMHVnZTNtd1dINzN1WnN6NTNjalJNcmVwNi15bndSY19IeUpHZFJOV1ZKOFJKTzE5OFJNekItWDlJV2lxNUdMelNQb1hzMHh3LXdZUXBXNVhuRU5VaHhGLXp6T1FWMWh3Ry0tWTFneEJtcWlrd1QyN0FHa0FpVWVUcFhQV3diUDFQT2NRWDBYd2RkOA?oc=5"
-    },
-    {
-      "title": "Tom's Guide — Home, Kitchen & Appliances",
-      "uri": "https://news.google.com/rss/articles/CBMifEFVX3lxTE94WDVQSzMyQnlzX1ZOSFZZWGRwVDNIdmJFWWtKNjlLM3ZpbTh1V19hSDUyMHI3NHY3S0ltYnR0dTZhWnFaSmRPZ3p5czhmclhCV3VkU0hoT21mWlBmUXRLZEh6M2lhNjBRNzhtWHNNLXZSVDlqdko3VE1yODc?oc=5"
     },
     {
       "title": "Real Simple — Fashion & Lifestyle",
@@ -93,8 +89,12 @@
       "uri": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOb0JfcGxkVEFocldhMV80TnVRWmt5Njl1QVZMY3FXMHNQNW1qUGlqUHN2cEQ4NHJ2UDdpRUhqQW45VTZtbVVGX2NvRm5FWlVwVVBGN3ZuQ1pUb3ZoR2hJWUNnRy1uSXlWU2JNWjQ4WkdKcGJfZktVd0ZfNnBJVTlkWEtoNy1KQnIzYXR4dEFVQkNvLS11YWRrd0JPWXp5WUlNVzJvbjZQallQc25KMG9qNTE1VXl0SE1lNG9JNHlhbjFzR0FyNUFsTTlrcFF2SXc1M3fSAdcBQVVfeXFMUGlPTFJGejJtT29nTmJ1dHZFYTJzNVhTYkgyMjZUUDRNak5vWWJ5XzM5Z1A5aE1yTXd5SzFhMVNpZElOVlVvckg5WUp3ZEJuTVZLWW04bEEtQ21hbHlTYnlaSXN3RFM3RnZkaVROU0RLZUpIeWJKU1Y0M3FHaEVhckd3TFhCRS1wNGZ3VUpRYmlSX1pCQ0phNGdTUE9XRm9ETTdCLWI3d2NTR3EzWV9nZjgtQkEzdm1NTy1RbERXRFlsMUlreUtiRDhvOXhHbUtCQVVLZ1Z2S2c?oc=5"
     },
     {
-      "title": "EatingWell — Home, Kitchen & Appliances",
-      "uri": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8td0w4NXNKSDBBSVJhWTR2cXYwTkpjOU1UNkRFT3VpakpJcldDN20wZkhBUy1sczhZV2ZlU3ROOHM5eFFVaENONEh1RmRxQnpsOHlMWDZVTk40WlpESHljVGZHdmJ2R2ZqZHdPTVVIX3pQSWZwYjRVNXNYQU9Ga1U?oc=5"
+      "title": "Tom's Guide — Fashion & Lifestyle",
+      "uri": "https://news.google.com/rss/articles/CBMifEFVX3lxTE94WDVQSzMyQnlzX1ZOSFZZWGRwVDNIdmJFWWtKNjlLM3ZpbTh1V19hSDUyMHI3NHY3S0ltYnR0dTZhWnFaSmRPZ3p5czhmclhCV3VkU0hoT21mWlBmUXRLZEh6M2lhNjBRNzhtWHNNLXZSVDlqdko3VE1yODc?oc=5"
+    },
+    {
+      "title": "Mashable — Electronics & Gadgets",
+      "uri": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5PUGNwWkluYWtBaHBWeGJZUlZ1cjF5UEhDVkVETnFCNU5BRHh5Vk44SWhnbVlVT2Vsc2RXTDZOaGtXRGxZeC1BdzRkRVcyZ045X1V6ZE9JNGRRQWI2dTQ0NElRYVY1WncyVWhIZjFtV3g?oc=5"
     }
   ]
 }
