@@ -1,0 +1,34 @@
+/* Amazon.in Deal Scout — Design Tokens
+ * Canonical palette, typography, and radius tokens matching index.html.
+ */
+
+:root {
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+
+  /* Core surfaces & ink */
+  --color-canvas: #F7F6F2;
+  --color-surface: #FFFFFF;
+  --color-ink: #151922;
+  --color-muted: #5D6575;
+  --color-borderline: #E6E4DD;
+
+  /* Brand accent (warm saffron / amber) */
+  --color-brand-50: #FFFBEB;
+  --color-brand-100: #FEF3C7;
+  --color-brand-500: #D97706;
+  --color-brand-600: #B45309;
+  --color-brand-700: #92400E;
+
+  /* Trust / verified state (emerald) */
+  --color-trust-50: #ECFDF5;
+  --color-trust-100: #D1FAE5;
+  --color-trust-700: #047857;
+
+  /* Radii */
+  --radius-sm: 0.5rem;   /* 8px — chips, small buttons */
+  --radius-md: 0.75rem;  /* 12px — icon boxes, CTAs */
+  --radius-lg: 1rem;     /* 16px — cards, composer */
+  --radius-pill: 9999px; /* category pills, rank badges */
+}
