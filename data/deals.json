@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-31T11:23:31.800719+00:00",
+  "generated_at": "2027-01-01T11:36:33.420409+00:00",
   "model": "public-rss (no API key)",
-  "summary": "Top 5 recent Amazon India deal highlights for 31 December 2026, sourced automatically from public Indian deal news RSS feeds with **zero API key or billing required**.",
+  "summary": "Top 5 recent Amazon India deal highlights for 01 January 2027, sourced automatically from public Indian deal news RSS feeds with **zero API key or billing required**.",
   "deals": [
     {
       "title": "'Monster' iQoo 7 arrives in India; smartphone priced at just over ₹30000 on Amazon",
@@ -32,18 +32,18 @@
       "buy_url": "https://www.amazon.in/s?k=%27s+after+Christmas+has+39%2B+worth"
     },
     {
-      "title": "I Spotted My Favorite Brooks Sneakers on Rare Sale at Amazon—Score a Pair for 13% Off",
+      "title": "Massive Amazon winter sale starts now and here are the 31 deals I recommend",
       "category": "Fashion & Lifestyle",
       "price": "Check price on Amazon",
       "original_price": "",
-      "discount": "13% Off",
+      "discount": "",
       "rating": "Verify",
       "rating_count": "Verify on Amazon",
-      "seller_name": "Real Simple",
+      "seller_name": "Tom's Guide",
       "seller_rating": "",
-      "short_description": "Spotted via Real Simple (Thu, 24 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
+      "short_description": "Spotted via Tom's Guide (Fri, 01 Jan 2027). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
       "thumbnail_url": "",
-      "buy_url": "https://www.amazon.in/s?k=I+Spotted+My+Favorite+Brooks+Sneakers"
+      "buy_url": "https://www.amazon.in/s?k=Massive+winter+starts+now+and+here"
     },
     {
       "title": "Samsung Galaxy S25 available with flat Rs 28,500 discount offer: 5 reasons to buy, 1 to skip",
@@ -60,18 +60,18 @@
       "buy_url": "https://www.amazon.in/s?k=Samsung+Galaxy+S25+available+with+fl"
     },
     {
-      "title": "Amazon’s Best After-Christmas Deals Are Up to 70% Off: Shop Brooks Running Shoes, Breville Air Fryers and More",
+      "title": "Amazon’s New Year’s Sale Includes Brooks, Breville, Staub and More Top Brands for Up to 89% Off",
       "category": "Home, Kitchen & Appliances",
       "price": "Check price on Amazon",
       "original_price": "",
-      "discount": "Up to 70%",
+      "discount": "Up to 89%",
       "rating": "Verify",
       "rating_count": "Verify on Amazon",
       "seller_name": "EatingWell",
       "seller_rating": "",
-      "short_description": "Spotted via EatingWell (Sat, 26 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
+      "short_description": "Spotted via EatingWell (Fri, 01 Jan 2027). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
       "thumbnail_url": "",
-      "buy_url": "https://www.amazon.in/s?k=%E2%80%99s+After+Christmas+Are+Up+to"
+      "buy_url": "https://www.amazon.in/s?k=%E2%80%99s+New+Year%E2%80%99s+Includes+Brooks%2C+Breville%2C"
     }
   ],
   "disclaimer": "Sourced from public RSS feeds (no Google Developer API). Live Amazon.in prices, 4.5★+ ratings, thumbnails, and 90%+ seller feedback are not exposed in RSS—verify on Amazon.in before buying.",
@@ -85,8 +85,8 @@
       "uri": "https://news.google.com/rss/articles/CBMifEFVX3lxTE94WDVQSzMyQnlzX1ZOSFZZWGRwVDNIdmJFWWtKNjlLM3ZpbTh1V19hSDUyMHI3NHY3S0ltYnR0dTZhWnFaSmRPZ3p5czhmclhCV3VkU0hoT21mWlBmUXRLZEh6M2lhNjBRNzhtWHNNLXZSVDlqdko3VE1yODc?oc=5"
     },
     {
-      "title": "Real Simple — Fashion & Lifestyle",
-      "uri": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNaFhnLUdMUGprbXJ6U0hBUG5XRDBvbzFnNVlORWlkVG1YZkhKdno5bmNHcE9EM3M0aVc3U1h4RER0RHpVazZBUjJSY0F3RXVCUVJWTktCMzVPbnlaa0FKZGxXZWxJRnJvenVMUW81TlhfRmVkMnJON0ZkNEhJVF9MSWFWNDZrUGF5ZW5NalFUb0Q?oc=5"
+      "title": "Tom's Guide — Fashion & Lifestyle",
+      "uri": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOejNpd0kzOXZ5dWlmdEFXUzNMWXJGa19JQXM4a3F6MVZEMURQOXBtb09LWGpOREprWjVTdUZPX255SGYteERhM0g2YVJic3BOWjBha2wtMUkyWElrTTdRMnVOd3pyLVNEN3lCeFZZbGNfNWpIbkxYaWlRZXEzWlduMzlfcmdhXzBwNUY4cE40d1djeG5JT0w1Ym1XOHN1V0tlMTctVGVwclBhYTREVWVVNHJyYWk?oc=5"
     },
     {
       "title": "India Today — Electronics & Gadgets",
@@ -94,7 +94,7 @@
     },
     {
       "title": "EatingWell — Home, Kitchen & Appliances",
-      "uri": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8td0w4NXNKSDBBSVJhWTR2cXYwTkpjOU1UNkRFT3VpakpJcldDN20wZkhBUy1sczhZV2ZlU3ROOHM5eFFVaENONEh1RmRxQnpsOHlMWDZVTk40WlpESHljVGZHdmJ2R2ZqZHdPTVVIX3pQSWZwYjRVNXNYQU9Ga1U?oc=5"
+      "uri": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5zN2pKbUVSN0VaOVV1dlEyX0JpWGJnTzNuUEpVUWNfQi1sSUxWSDNERVJ5YkdkbFlNYnFVV1dLMWxuWGhjVTZMUTdtUUJ4OEZhWjN0Z2ZCRE5hbnY2eDNWUkZGRURrYnNVZjFyVlFDRQ?oc=5"
     }
   ]
 }
