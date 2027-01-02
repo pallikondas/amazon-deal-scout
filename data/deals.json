@@ -1,7 +1,7 @@
 {
-  "generated_at": "2027-01-01T11:36:33.420409+00:00",
+  "generated_at": "2027-01-02T10:41:05.343084+00:00",
   "model": "public-rss (no API key)",
-  "summary": "Top 5 recent Amazon India deal highlights for 01 January 2027, sourced automatically from public Indian deal news RSS feeds with **zero API key or billing required**.",
+  "summary": "Top 5 recent Amazon India deal highlights for 02 January 2027, sourced automatically from public Indian deal news RSS feeds with **zero API key or billing required**.",
   "deals": [
     {
       "title": "'Monster' iQoo 7 arrives in India; smartphone priced at just over ₹30000 on Amazon",
@@ -18,18 +18,18 @@
       "buy_url": "https://www.amazon.in/s?k=%27Monster%27+iQoo+7+arrives+in+%3B"
     },
     {
-      "title": "Amazon's after-Christmas sale has 39+ deals worth shopping, including Apple, LEGO and more",
+      "title": "This excellent Hisense 55″ U6 Pro mini-LED TV is 29% off its list price with Amazon deal",
       "category": "Home, Kitchen & Appliances",
       "price": "Check price on Amazon",
       "original_price": "",
-      "discount": "",
+      "discount": "29% off",
       "rating": "Verify",
       "rating_count": "Verify on Amazon",
-      "seller_name": "Tom's Guide",
+      "seller_name": "PC Guide",
       "seller_rating": "",
-      "short_description": "Spotted via Tom's Guide (Mon, 28 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
+      "short_description": "Spotted via PC Guide (Mon, 28 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
       "thumbnail_url": "",
-      "buy_url": "https://www.amazon.in/s?k=%27s+after+Christmas+has+39%2B+worth"
+      "buy_url": "https://www.amazon.in/s?k=This+excellent+Hisense+55%E2%80%B3+U6+Pro"
     },
     {
       "title": "Massive Amazon winter sale starts now and here are the 31 deals I recommend",
@@ -60,18 +60,18 @@
       "buy_url": "https://www.amazon.in/s?k=Samsung+Galaxy+S25+available+with+fl"
     },
     {
-      "title": "Amazon’s New Year’s Sale Includes Brooks, Breville, Staub and More Top Brands for Up to 89% Off",
+      "title": "Amazon's after-Christmas sale has 39+ deals worth shopping, including Apple, LEGO and more",
       "category": "Home, Kitchen & Appliances",
       "price": "Check price on Amazon",
       "original_price": "",
-      "discount": "Up to 89%",
+      "discount": "",
       "rating": "Verify",
       "rating_count": "Verify on Amazon",
-      "seller_name": "EatingWell",
+      "seller_name": "Tom's Guide",
       "seller_rating": "",
-      "short_description": "Spotted via EatingWell (Fri, 01 Jan 2027). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
+      "short_description": "Spotted via Tom's Guide (Mon, 28 Dec 2026). Click Search on Amazon.in to verify live price, 4.5★+ rating, and >90% seller score.",
       "thumbnail_url": "",
-      "buy_url": "https://www.amazon.in/s?k=%E2%80%99s+New+Year%E2%80%99s+Includes+Brooks%2C+Breville%2C"
+      "buy_url": "https://www.amazon.in/s?k=%27s+after+Christmas+has+39%2B+worth"
     }
   ],
   "disclaimer": "Sourced from public RSS feeds (no Google Developer API). Live Amazon.in prices, 4.5★+ ratings, thumbnails, and 90%+ seller feedback are not exposed in RSS—verify on Amazon.in before buying.",
@@ -81,8 +81,8 @@
       "uri": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNYlR2N3oydmRvMXBQRGxUYk5vQUhlT01LcWhFUFExUUdzVDBIU05QM0FoOFdoeF9zOUVybFBtZGhIek9LTnJCSktUMHVnZTNtd1dINzN1WnN6NTNjalJNcmVwNi15bndSY19IeUpHZFJOV1ZKOFJKTzE5OFJNekItWDlJV2lxNUdMelNQb1hzMHh3LXdZUXBXNVhuRU5VaHhGLXp6T1FWMWh3Ry0tWTFneEJtcWlrd1QyN0FHa0FpVWVUcFhQV3diUDFQT2NRWDBYd2RkOA?oc=5"
     },
     {
-      "title": "Tom's Guide — Home, Kitchen & Appliances",
-      "uri": "https://news.google.com/rss/articles/CBMifEFVX3lxTE94WDVQSzMyQnlzX1ZOSFZZWGRwVDNIdmJFWWtKNjlLM3ZpbTh1V19hSDUyMHI3NHY3S0ltYnR0dTZhWnFaSmRPZ3p5czhmclhCV3VkU0hoT21mWlBmUXRLZEh6M2lhNjBRNzhtWHNNLXZSVDlqdko3VE1yODc?oc=5"
+      "title": "PC Guide — Home, Kitchen & Appliances",
+      "uri": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPRjdjdWNVNXVzTXdBMDhtbE1uU3c1c3hxOU1TdXpwREhHa01FMTZXNDEtX2l2UlU3NUszb2tCV2VkR3ZIRExPLWM3NUJZSmY4SkZNNGNpWmdJQVE4ZmZhMllMM29vNU84X3hUVlJJZDRJQm1EQjhwZ3FWUDNwaUFzb2ZyR2E2UWVOWml0T3JlN3pDRXlvVFJ2Si1CdjBXd2c2ZW5kbzhRX21iZjRqeFFYeHZQMXZoZ1Vu?oc=5"
     },
     {
       "title": "Tom's Guide — Fashion & Lifestyle",
@@ -93,8 +93,8 @@
       "uri": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOb0JfcGxkVEFocldhMV80TnVRWmt5Njl1QVZMY3FXMHNQNW1qUGlqUHN2cEQ4NHJ2UDdpRUhqQW45VTZtbVVGX2NvRm5FWlVwVVBGN3ZuQ1pUb3ZoR2hJWUNnRy1uSXlWU2JNWjQ4WkdKcGJfZktVd0ZfNnBJVTlkWEtoNy1KQnIzYXR4dEFVQkNvLS11YWRrd0JPWXp5WUlNVzJvbjZQallQc25KMG9qNTE1VXl0SE1lNG9JNHlhbjFzR0FyNUFsTTlrcFF2SXc1M3fSAdcBQVVfeXFMUGlPTFJGejJtT29nTmJ1dHZFYTJzNVhTYkgyMjZUUDRNak5vWWJ5XzM5Z1A5aE1yTXd5SzFhMVNpZElOVlVvckg5WUp3ZEJuTVZLWW04bEEtQ21hbHlTYnlaSXN3RFM3RnZkaVROU0RLZUpIeWJKU1Y0M3FHaEVhckd3TFhCRS1wNGZ3VUpRYmlSX1pCQ0phNGdTUE9XRm9ETTdCLWI3d2NTR3EzWV9nZjgtQkEzdm1NTy1RbERXRFlsMUlreUtiRDhvOXhHbUtCQVVLZ1Z2S2c?oc=5"
     },
     {
-      "title": "EatingWell — Home, Kitchen & Appliances",
-      "uri": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5zN2pKbUVSN0VaOVV1dlEyX0JpWGJnTzNuUEpVUWNfQi1sSUxWSDNERVJ5YkdkbFlNYnFVV1dLMWxuWGhjVTZMUTdtUUJ4OEZhWjN0Z2ZCRE5hbnY2eDNWUkZGRURrYnNVZjFyVlFDRQ?oc=5"
+      "title": "Tom's Guide — Home, Kitchen & Appliances",
+      "uri": "https://news.google.com/rss/articles/CBMifEFVX3lxTE94WDVQSzMyQnlzX1ZOSFZZWGRwVDNIdmJFWWtKNjlLM3ZpbTh1V19hSDUyMHI3NHY3S0ltYnR0dTZhWnFaSmRPZ3p5czhmclhCV3VkU0hoT21mWlBmUXRLZEh6M2lhNjBRNzhtWHNNLXZSVDlqdko3VE1yODc?oc=5"
     }
   ]
 }
